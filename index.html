@@ -1331,7 +1331,14 @@
                     }, 3);
 
                     if (!response.ok) {
-                        throw new Error(`Request failed (${response.status}). Check your Gemini API key in Goals.`);
+                        let detail = '';
+                        try {
+                            const errBody = await response.json();
+                            detail = errBody?.error?.message || '';
+                        } catch (e) {
+                            // Ignore JSON parse errors on error body
+                        }
+                        throw new Error(detail ? `Error ${response.status}: ${detail}` : `Request failed (${response.status}). Check your Gemini API key in Goals.`);
                     }
 
                     const data = await response.json();
