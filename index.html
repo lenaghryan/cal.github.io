@@ -338,12 +338,6 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-4 text-[11px] text-ink-tertiary flex flex-wrap items-center justify-between gap-2">
-        <span>Cal — Local storage persistence enabled.</span>
-        <span class="tnum">Defaults: 2,000 kcal · 170 g P · 200 g C · 60 g F</span>
-    </footer>
-
     <!-- ==================== MODAL: ADD / EDIT MEAL ==================== -->
     <div id="mealModal" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="mealModalTitle">
         <div class="bg-surface border border-borderline rounded w-full max-w-lg overflow-hidden">
@@ -455,9 +449,44 @@
                     Estimated energy from macros: <strong class="font-semibold text-ink-primary">2,020 kcal</strong>
                 </p>
 
+                <!-- Gemini API Key (Bring Your Own Key) -->
+                <div class="pt-3 border-t border-borderline space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="geminiApiKeyInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary">Gemini API Key (Meal Photo Scanner)</label>
+                        <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-macro-protein hover:underline">Get Key</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="geminiApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key..."
+                            class="flex-1 h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
+                        <button id="toggleApiKeyVisBtn" type="button"
+                            class="h-9 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-secondary hover:text-ink-primary transition-colors">
+                            Show
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-ink-tertiary leading-snug">
+                        Stored strictly in this device/browser's localStorage (cal_gemini_api_key) and never hardcoded in your GitHub repo.
+                    </p>
+                </div>
+
+                <!-- Data Backup: JSON Export / Import -->
+                <div class="pt-3 border-t border-borderline space-y-2">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary">Data Backup (JSON)</p>
+                    <div class="flex items-center gap-2">
+                        <button id="exportDataBtn" type="button"
+                            class="flex-1 h-8 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-primary transition-colors">
+                            Export Backup
+                        </button>
+                        <button id="importDataBtn" type="button"
+                            class="flex-1 h-8 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-primary transition-colors">
+                            Import Backup
+                        </button>
+                        <input id="importFileInput" type="file" accept="application/json,.json" class="hidden">
+                    </div>
+                </div>
+
                 <div class="pt-2 flex items-center justify-between gap-2 border-t border-borderline">
                     <button type="button" id="resetGoalsBtn" class="h-9 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-secondary hover:text-ink-primary transition-colors">
-                        Reset to defaults
+                        Restore Defaults
                     </button>
                     <div class="flex items-center gap-2">
                         <button type="button" id="cancelSettingsBtn" class="h-9 px-4 rounded border border-borderline bg-surface hover:bg-subtle text-[13px] font-medium text-ink-primary transition-colors">Cancel</button>
@@ -533,13 +562,18 @@
                 </div>
 
                 <!-- Error State -->
-                <div id="scanErrorState" class="hidden rounded border border-status-over/30 bg-red-50 px-3.5 py-2.5 text-[12px] text-status-over flex items-start gap-2">
-                    <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                    <span id="scanErrorMessage">Could not analyse image.</span>
+                <div id="scanErrorState" class="hidden rounded border border-status-over/30 bg-red-50 px-3.5 py-2.5 text-[12px] text-status-over flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-2 min-w-0">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span id="scanErrorMessage">Could not analyse image.</span>
+                    </div>
+                    <button id="scanOpenSettingsBtn" type="button" class="hidden shrink-0 px-2.5 py-1 rounded border border-status-over/40 bg-white text-[11px] font-medium text-status-over hover:bg-red-100 transition-colors">
+                        Open Goals
+                    </button>
                 </div>
 
                 <!-- Editable Estimation Result -->
@@ -586,7 +620,7 @@
 
                     <button type="button" id="saveScannedMealBtn"
                         class="w-full h-9 rounded bg-macro-total hover:bg-teal-800 text-white text-[13px] font-medium transition-colors">
-                        Add to Log
+                        Add to Meal
                     </button>
                 </div>
             </div>
@@ -603,6 +637,7 @@
             // --- Constants ---
             const STORAGE_KEY_GOALS = 'cal_goals_v1';
             const STORAGE_KEY_LOGS = 'cal_logs_v1';
+            const STORAGE_KEY_API_KEY = 'cal_gemini_api_key';
             const DEFAULT_GOALS = {
                 calories: 2000,
                 protein: 170,
@@ -729,6 +764,27 @@
                     localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(state.logs));
                 } catch (err) {
                     // Storage unavailable or full
+                }
+            }
+
+            function getStoredApiKey() {
+                try {
+                    return (localStorage.getItem(STORAGE_KEY_API_KEY) || '').trim();
+                } catch (err) {
+                    return '';
+                }
+            }
+
+            function saveStoredApiKey(key) {
+                try {
+                    const cleaned = String(key || '').trim();
+                    if (cleaned) {
+                        localStorage.setItem(STORAGE_KEY_API_KEY, cleaned);
+                    } else {
+                        localStorage.removeItem(STORAGE_KEY_API_KEY);
+                    }
+                } catch (err) {
+                    // Storage unavailable
                 }
             }
 
@@ -1084,6 +1140,10 @@
                 document.getElementById('goalProteinInput').value = state.goals.protein;
                 document.getElementById('goalCarbsInput').value = state.goals.carbs;
                 document.getElementById('goalFatInput').value = state.goals.fat;
+                const keyInput = document.getElementById('geminiApiKeyInput');
+                keyInput.value = getStoredApiKey();
+                keyInput.type = 'password';
+                document.getElementById('toggleApiKeyVisBtn').textContent = 'Show';
                 updateMacroHint();
                 document.getElementById('settingsModal').classList.remove('hidden');
             }
@@ -1092,11 +1152,18 @@
                 document.getElementById('settingsModal').classList.add('hidden');
             }
 
+            function updateSaveScannedButtonLabel() {
+                const select = document.getElementById('scanCategorySelect');
+                const label = select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : 'Meal';
+                document.getElementById('saveScannedMealBtn').textContent = `Add to ${label}`;
+            }
+
             // --- AI Meal Scan Modal ---
             function resetScanModal(category) {
                 state.scanImageBase64 = null;
                 state.scanImageMimeType = null;
                 document.getElementById('scanCategorySelect').value = category || 'lunch';
+                updateSaveScannedButtonLabel();
                 document.getElementById('mealPhotoInput').value = '';
                 document.getElementById('photoPreviewImg').src = '';
                 document.getElementById('photoPreviewWrap').classList.add('hidden');
@@ -1105,6 +1172,7 @@
                 document.getElementById('analyzeMealBtn').disabled = true;
                 document.getElementById('scanLoadingState').classList.add('hidden');
                 document.getElementById('scanErrorState').classList.add('hidden');
+                document.getElementById('scanOpenSettingsBtn').classList.add('hidden');
                 document.getElementById('scanResultSection').classList.add('hidden');
             }
 
@@ -1119,26 +1187,57 @@
 
             function handlePhotoFile(file) {
                 if (!file || !file.type.startsWith('image/')) {
-                    showScanError('Please select a valid image file (JPEG, PNG, or WebP).');
+                    showScanError('Please select a valid image file (JPEG, PNG, or WebP).', false);
                     return;
                 }
                 const reader = new FileReader();
                 reader.onload = function (ev) {
                     const dataUrl = String(ev.target.result || '');
-                    const commaIdx = dataUrl.indexOf(',');
-                    state.scanImageMimeType = file.type;
-                    state.scanImageBase64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : dataUrl;
-                    document.getElementById('photoPreviewImg').src = dataUrl;
-                    document.getElementById('dropZonePlaceholder').classList.add('hidden');
-                    document.getElementById('photoPreviewWrap').classList.remove('hidden');
-                    document.getElementById('analyzeMealBtn').disabled = false;
-                    document.getElementById('scanErrorState').classList.add('hidden');
+                    const img = new Image();
+                    img.onload = function () {
+                        const maxDim = 1024;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const resizedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                        const commaIdx = resizedDataUrl.indexOf(',');
+                        state.scanImageMimeType = 'image/jpeg';
+                        state.scanImageBase64 = commaIdx !== -1 ? resizedDataUrl.slice(commaIdx + 1) : resizedDataUrl;
+                        document.getElementById('photoPreviewImg').src = resizedDataUrl;
+                        document.getElementById('dropZonePlaceholder').classList.add('hidden');
+                        document.getElementById('photoPreviewWrap').classList.remove('hidden');
+                        document.getElementById('analyzeMealBtn').disabled = false;
+                        document.getElementById('scanErrorState').classList.add('hidden');
+                    };
+                    img.onerror = function () {
+                        showScanError('Could not read the selected image file.', false);
+                    };
+                    img.src = dataUrl;
                 };
                 reader.readAsDataURL(file);
             }
 
-            function showScanError(msg) {
+            function showScanError(msg, showSettingsBtn) {
                 document.getElementById('scanErrorMessage').textContent = msg;
+                const settingsBtn = document.getElementById('scanOpenSettingsBtn');
+                if (showSettingsBtn) {
+                    settingsBtn.classList.remove('hidden');
+                } else {
+                    settingsBtn.classList.add('hidden');
+                }
                 document.getElementById('scanErrorState').classList.remove('hidden');
             }
 
@@ -1157,6 +1256,12 @@
 
             async function analyseMealPhoto() {
                 if (!state.scanImageBase64) return;
+                const apiKey = getStoredApiKey();
+                if (!apiKey) {
+                    showScanError('No Gemini API key saved on this device yet. Open Goals to paste your key into localStorage.', true);
+                    return;
+                }
+
                 const contextNote = document.getElementById('scanContextInput').value.trim();
                 const btn = document.getElementById('analyzeMealBtn');
                 const loading = document.getElementById('scanLoadingState');
@@ -1166,11 +1271,9 @@
                 loading.classList.remove('hidden');
                 resultSec.classList.add('hidden');
                 document.getElementById('scanErrorState').classList.add('hidden');
+                document.getElementById('scanOpenSettingsBtn').classList.add('hidden');
 
-                const promptText = `Analyse this meal photo and estimate its nutritional content accurately.
-${contextNote ? `User context note: "${contextNote}"` : ''}
-If no food is visible, set "foodDetected" to false and explain why in "note".
-Otherwise, set "foodDetected" to true, provide a concise "mealName", estimate "totalCalories", "totalProtein" (g), "totalCarbs" (g), "totalFat" (g), list each visible food item in "items" with estimated "name", "portion", "protein", "carbs", "fat", and "calories", and provide a brief "note" stating key assumptions.`;
+                const promptText = `Analyse this meal photo and estimate the nutritional breakdown. Identify each visible food item, its estimated portion, calories (kcal), protein (g), carbs (g), and fat (g).${contextNote ? ` Additional user context: ${contextNote}` : ''} If no food is clearly visible, set foodDetected to false and explain briefly in note.`;
 
                 const payload = {
                     contents: [{
@@ -1217,16 +1320,18 @@ Otherwise, set "foodDetected" to true, provide a concise "mealName", estimate "t
                 };
 
                 try {
-                    const apiKey = '';
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
                     const response = await fetchWithBackoff(apiUrl, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-goog-api-key': apiKey
+                        },
                         body: JSON.stringify(payload)
                     }, 3);
 
                     if (!response.ok) {
-                        throw new Error(`Request failed (${response.status}).`);
+                        throw new Error(`Request failed (${response.status}). Check your Gemini API key in Goals.`);
                     }
 
                     const data = await response.json();
@@ -1436,9 +1541,75 @@ Otherwise, set "foodDetected" to true, provide a concise "mealName", estimate "t
                         fat: Math.max(0, Number(document.getElementById('goalFatInput').value) || DEFAULT_GOALS.fat)
                     };
                     saveGoals();
+                    saveStoredApiKey(document.getElementById('geminiApiKeyInput').value);
                     renderAll();
                     closeSettingsModal();
-                    showToast('Targets updated');
+                    showToast('Targets & API key saved');
+                });
+
+                document.getElementById('toggleApiKeyVisBtn').addEventListener('click', () => {
+                    const input = document.getElementById('geminiApiKeyInput');
+                    const btn = document.getElementById('toggleApiKeyVisBtn');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        btn.textContent = 'Hide';
+                    } else {
+                        input.type = 'password';
+                        btn.textContent = 'Show';
+                    }
+                });
+
+                document.getElementById('exportDataBtn').addEventListener('click', () => {
+                    const backup = {
+                        exportedAt: new Date().toISOString(),
+                        goals: state.goals,
+                        logs: state.logs
+                    };
+                    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `cal-backup-${formatDateISO(new Date())}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast('Backup exported');
+                });
+
+                document.getElementById('importDataBtn').addEventListener('click', () => {
+                    document.getElementById('importFileInput').click();
+                });
+
+                document.getElementById('importFileInput').addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        try {
+                            const parsed = JSON.parse(String(ev.target.result || ''));
+                            if (parsed.goals && typeof parsed.goals === 'object') {
+                                state.goals = {
+                                    calories: Math.max(1, Number(parsed.goals.calories) || DEFAULT_GOALS.calories),
+                                    protein: Math.max(0, Number(parsed.goals.protein) || DEFAULT_GOALS.protein),
+                                    carbs: Math.max(0, Number(parsed.goals.carbs) || DEFAULT_GOALS.carbs),
+                                    fat: Math.max(0, Number(parsed.goals.fat) || DEFAULT_GOALS.fat)
+                                };
+                                saveGoals();
+                            }
+                            if (parsed.logs && typeof parsed.logs === 'object' && !Array.isArray(parsed.logs)) {
+                                state.logs = parsed.logs;
+                                saveLogs();
+                            }
+                            renderAll();
+                            openSettingsModal();
+                            showToast('Backup imported');
+                        } catch (err) {
+                            showToast('Invalid JSON backup file');
+                        }
+                    };
+                    reader.readAsText(file);
+                    e.target.value = '';
                 });
 
                 // Scan modal
@@ -1448,6 +1619,11 @@ Otherwise, set "foodDetected" to true, provide a concise "mealName", estimate "t
 
                 document.getElementById('openScanHeaderBtn').addEventListener('click', () => openScanModal('lunch'));
                 document.getElementById('closeScanModalBtn').addEventListener('click', closeScanModal);
+                document.getElementById('scanCategorySelect').addEventListener('change', updateSaveScannedButtonLabel);
+                document.getElementById('scanOpenSettingsBtn').addEventListener('click', () => {
+                    closeScanModal();
+                    openSettingsModal();
+                });
                 scanModal.addEventListener('click', (e) => { if (e.target === scanModal) closeScanModal(); });
 
                 dropZone.addEventListener('click', (e) => {
