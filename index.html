@@ -32,8 +32,8 @@
                             teal: '#0F766E',
                         },
                         status: {
-                            ok: '#0F766E',
-                            partial: '#B45309',
+                            ok: '#16A34A',
+                            partial: '#1D4ED8',
                             over: '#B91C1C',
                             empty: '#CED4DA',
                         },
@@ -231,7 +231,7 @@
                     <div class="md:col-span-7 p-5 flex flex-col justify-center space-y-3.5">
                         <div class="flex items-center justify-between">
                             <h2 class="text-[11px] font-semibold uppercase tracking-[0.05em] text-ink-secondary">Macronutrients</h2>
-                            <span class="text-[11px] text-ink-tertiary tnum">Actual / Target (Remaining)</span>
+                            <span class="text-[11px] text-ink-tertiary tnum">Actual / Target</span>
                         </div>
 
                         <!-- Protein -->
@@ -243,7 +243,6 @@
                                 </span>
                                 <span class="text-ink-secondary tnum">
                                     <strong id="proteinConsumed" class="font-semibold text-macro-protein">0</strong> / <span id="proteinGoal">170</span> g
-                                    <span class="text-ink-tertiary ml-1.5" id="proteinRemaining">(170 g left)</span>
                                 </span>
                             </div>
                             <div class="w-full h-2 bg-subtle overflow-hidden">
@@ -260,7 +259,6 @@
                                 </span>
                                 <span class="text-ink-secondary tnum">
                                     <strong id="carbsConsumed" class="font-semibold text-macro-carbs">0</strong> / <span id="carbsGoal">200</span> g
-                                    <span class="text-ink-tertiary ml-1.5" id="carbsRemaining">(200 g left)</span>
                                 </span>
                             </div>
                             <div class="w-full h-2 bg-subtle overflow-hidden">
@@ -277,7 +275,6 @@
                                 </span>
                                 <span class="text-ink-secondary tnum">
                                     <strong id="fatConsumed" class="font-semibold text-macro-fat">0</strong> / <span id="fatGoal">60</span> g
-                                    <span class="text-ink-tertiary ml-1.5" id="fatRemaining">(60 g left)</span>
                                 </span>
                             </div>
                             <div class="w-full h-2 bg-subtle overflow-hidden">
@@ -313,27 +310,31 @@
                 </button>
             </div>
 
-            <!-- 4 KPI Summary Cells -->
-            <div class="bg-surface border border-borderline rounded grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-borderline overflow-hidden">
-                <div class="p-4">
-                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Days Tracked</p>
-                    <p id="kpiDaysTracked" class="text-[24px] font-semibold text-ink-primary tnum mt-1 leading-tight">0</p>
-                    <p id="kpiDaysTotalSub" class="text-[12px] text-ink-secondary tnum mt-0.5">of 31 days</p>
-                </div>
-                <div class="p-4">
-                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Avg Daily Calories</p>
-                    <p id="kpiAvgCalories" class="text-[24px] font-semibold text-macro-total tnum mt-1 leading-tight">0</p>
-                    <p id="kpiCalGoalSub" class="text-[12px] text-ink-secondary tnum mt-0.5">Target: 2,000 kcal</p>
-                </div>
-                <div class="p-4">
-                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Avg Daily Protein</p>
-                    <p id="kpiAvgProtein" class="text-[24px] font-semibold text-macro-protein tnum mt-1 leading-tight">0 g</p>
-                    <p id="kpiProtGoalSub" class="text-[12px] text-ink-secondary tnum mt-0.5">Target: 170 g</p>
-                </div>
-                <div class="p-4">
-                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Goal Hit Rate</p>
-                    <p id="kpiHitRate" class="text-[24px] font-semibold text-ink-primary tnum mt-1 leading-tight">0%</p>
-                    <p class="text-[12px] text-ink-secondary mt-0.5">Within 10% of target</p>
+            <!-- Monthly Summary Panel (mirrors Daily layout) -->
+            <div class="bg-surface border border-borderline rounded overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-borderline">
+                    <!-- Left: Goal Hit Rate (Main Point) -->
+                    <div class="md:col-span-5 p-5 flex flex-col justify-center">
+                        <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Goal Hit Rate</p>
+                        <p id="kpiHitRate" class="text-[40px] font-semibold tracking-tight leading-none text-status-ok tnum mt-1.5">0%</p>
+                        <p class="text-[12px] text-ink-secondary mt-1.5">Consumption within 10% of the target</p>
+                    </div>
+
+                    <!-- Right: Other Three Metrics -->
+                    <div class="md:col-span-7 p-5 grid grid-cols-3 gap-4 items-center">
+                        <div>
+                            <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Days Tracked</p>
+                            <p id="kpiDaysTracked" class="text-[20px] sm:text-[22px] font-semibold text-ink-primary tnum mt-1 leading-tight">0</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Avg Calories</p>
+                            <p id="kpiAvgCalories" class="text-[20px] sm:text-[22px] font-semibold text-macro-total tnum mt-1 leading-tight">0 kcal</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">Avg Protein</p>
+                            <p id="kpiAvgProtein" class="text-[20px] sm:text-[22px] font-semibold text-macro-protein tnum mt-1 leading-tight">0 g</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -347,13 +348,13 @@
                             <span class="w-2.5 h-2.5 inline-block bg-status-empty"></span>Untracked
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 inline-block bg-status-partial"></span>Partial (&lt;85%)
+                            <span class="w-2.5 h-2.5 inline-block bg-status-partial"></span>Partial
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 inline-block bg-status-ok"></span>On Target (85–110%)
+                            <span class="w-2.5 h-2.5 inline-block bg-status-ok"></span>On Target
                         </span>
                         <span class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 inline-block bg-status-over"></span>Over (&gt;110%)
+                            <span class="w-2.5 h-2.5 inline-block bg-status-over"></span>Over
                         </span>
                     </div>
                     <span class="text-[11px] text-ink-tertiary">Select a day to open its log</span>
@@ -914,11 +915,8 @@
 
             function updateMacroBar(key, consumed, goal) {
                 const pct = goal > 0 ? Math.min((consumed / goal) * 100, 100) : 0;
-                const rem = goal - consumed;
                 document.getElementById(`${key}Consumed`).textContent = round1(consumed);
                 document.getElementById(`${key}Goal`).textContent = Math.round(goal);
-                document.getElementById(`${key}Remaining`).textContent =
-                    rem >= 0 ? `(${round1(rem)} g left)` : `(${round1(Math.abs(rem))} g over)`;
                 document.getElementById(`${key}Bar`).style.width = `${pct}%`;
             }
 
@@ -1083,12 +1081,12 @@
                         const clamped = Math.min(ratio, 1);
                         dashOffset = MINI_RING_CIRCUMFERENCE - (clamped * MINI_RING_CIRCUMFERENCE);
                         if (ratio >= 0.85 && ratio <= 1.10) {
-                            strokeColor = '#0F766E';
+                            strokeColor = '#16A34A';
                             hitDays++;
                         } else if (ratio > 1.10) {
                             strokeColor = '#B91C1C';
                         } else {
-                            strokeColor = '#B45309';
+                            strokeColor = '#1D4ED8';
                         }
                     }
 
@@ -1126,11 +1124,8 @@
 
                 // KPI cells
                 document.getElementById('kpiDaysTracked').textContent = String(trackedDays);
-                document.getElementById('kpiDaysTotalSub').textContent = `of ${daysInMonth} days`;
-                document.getElementById('kpiAvgCalories').textContent = trackedDays > 0 ? Math.round(totalCal / trackedDays).toLocaleString('en-GB') : '0';
-                document.getElementById('kpiCalGoalSub').textContent = `Target: ${Math.round(goalCal).toLocaleString('en-GB')} kcal`;
+                document.getElementById('kpiAvgCalories').textContent = trackedDays > 0 ? `${Math.round(totalCal / trackedDays).toLocaleString('en-GB')} kcal` : '0 kcal';
                 document.getElementById('kpiAvgProtein').textContent = trackedDays > 0 ? `${Math.round(totalProt / trackedDays)} g` : '0 g';
-                document.getElementById('kpiProtGoalSub').textContent = `Target: ${Math.round(goalProt)} g`;
                 document.getElementById('kpiHitRate').textContent = trackedDays > 0 ? `${Math.round((hitDays / trackedDays) * 100)}%` : '0%';
             }
 
