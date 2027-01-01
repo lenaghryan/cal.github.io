@@ -180,13 +180,11 @@
                         </button>
                     </div>
                     <input id="datePickerInput" type="date" aria-label="Select date"
-                        class="sm:hidden h-8 px-2 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum leading-none inline-flex items-center focus:outline-none focus:border-ink-primary">
+                        class="h-8 px-2.5 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum leading-none inline-flex items-center focus:outline-none focus:border-ink-primary">
                 </div>
 
                 <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-borderline">
                     <span id="currentDateLabel" class="text-[13px] sm:text-[14px] font-semibold text-ink-primary tnum">Today</span>
-                    <input id="datePickerInputDesktop" type="date" aria-label="Select date"
-                        class="hidden sm:inline-flex h-8 px-2.5 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum leading-none items-center focus:outline-none focus:border-ink-primary">
                 </div>
             </div>
 
@@ -396,7 +394,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div class="sm:col-span-2">
                         <label for="mealNameInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Food / Meal Name</label>
-                        <input id="mealNameInput" type="text" required placeholder="e.g. Chicken breast &amp; rice"
+                        <input id="mealNameInput" type="text" required
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
@@ -413,7 +411,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                         <label for="mealCaloriesInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-total mb-1">Calories</label>
-                        <input id="mealCaloriesInput" type="number" min="0" step="1" required placeholder="0"
+                        <input id="mealCaloriesInput" type="number" min="0" step="1" required
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
@@ -485,11 +483,11 @@
                 <!-- Gemini API Key (Bring Your Own Key) -->
                 <div class="pt-3 border-t border-borderline space-y-2">
                     <div class="flex items-center justify-between">
-                        <label for="geminiApiKeyInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary">Gemini API Key (Meal Photo Scanner)</label>
+                        <label for="geminiApiKeyInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary">Gemini API Key</label>
                         <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-macro-protein hover:underline">Get Key</a>
                     </div>
                     <div class="flex items-center gap-2">
-                        <input id="geminiApiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key..."
+                        <input id="geminiApiKeyInput" type="password" autocomplete="off" spellcheck="false"
                             class="flex-1 h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
                         <button id="toggleApiKeyVisBtn" type="button"
                             class="h-9 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-secondary hover:text-ink-primary transition-colors">
@@ -877,8 +875,6 @@
             function renderDateBar() {
                 document.getElementById('currentDateLabel').textContent = formatDisplayDate(state.currentDate);
                 document.getElementById('datePickerInput').value = state.currentDate;
-                const desktopPicker = document.getElementById('datePickerInputDesktop');
-                if (desktopPicker) desktopPicker.value = state.currentDate;
             }
 
             function renderDashboard() {
@@ -942,7 +938,7 @@
                     }, { calories: 0, protein: 0, carbs: 0, fat: 0 });
 
                     const rowsHtml = catEntries.length === 0
-                        ? `<div class="px-4 py-5 text-center text-[12px] text-ink-tertiary">
+                        ? `<div class="px-4 py-3 text-center text-[12px] text-ink-tertiary">
                                 No items logged for ${cat.label.toLowerCase()}.
                            </div>`
                         : catEntries.map(entry => `
@@ -1461,15 +1457,6 @@
                         renderAll();
                     }
                 });
-                const desktopDatePicker = document.getElementById('datePickerInputDesktop');
-                if (desktopDatePicker) {
-                    desktopDatePicker.addEventListener('change', (e) => {
-                        if (e.target.value) {
-                            state.currentDate = e.target.value;
-                            renderAll();
-                        }
-                    });
-                }
 
                 // Monthly navigation
                 document.getElementById('prevMonthBtn').addEventListener('click', () => {
