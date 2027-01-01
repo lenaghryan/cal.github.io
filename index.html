@@ -942,7 +942,7 @@
                            </div>`
                         : catEntries.map(entry => `
                             <div class="px-4 py-3 hover:bg-subtle/40 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                <div class="flex items-center justify-between gap-3 sm:min-w-0 sm:flex-1">
+                                <div class="flex items-end justify-between gap-3 sm:min-w-0 sm:flex-1">
                                     <span class="text-[13px] font-medium text-ink-primary leading-snug">${escapeHtml(entry.name)}</span>
                                     <div class="flex items-center gap-1 shrink-0 sm:hidden">
                                         <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
@@ -965,11 +965,11 @@
                                 </div>
                                 <div class="flex items-center justify-between sm:justify-end gap-4 text-[12px] sm:text-[13px] tnum shrink-0">
                                     <div class="flex items-center gap-3 sm:gap-4">
-                                        <span class="font-medium text-macro-protein sm:w-16 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">P </span>${round1(entry.protein)} g</span>
-                                        <span class="font-medium text-macro-carbs sm:w-16 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">C </span>${round1(entry.carbs)} g</span>
-                                        <span class="font-medium text-macro-fat sm:w-14 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">F </span>${round1(entry.fat)} g</span>
+                                        <span class="font-medium text-macro-protein sm:w-16 sm:text-right"><span class="sm:hidden">P </span>${round1(entry.protein)} g</span>
+                                        <span class="font-medium text-macro-carbs sm:w-16 sm:text-right"><span class="sm:hidden">C </span>${round1(entry.carbs)} g</span>
+                                        <span class="font-medium text-macro-fat sm:w-14 sm:text-right"><span class="sm:hidden">F </span>${round1(entry.fat)} g</span>
                                     </div>
-                                    <span class="font-semibold text-macro-total sm:w-20 sm:text-right">${Math.round(entry.calories)} <span class="sm:hidden font-normal text-[11px]">kcal</span></span>
+                                    <span class="font-semibold text-macro-total sm:w-20 sm:text-right">${Math.round(entry.calories)} <span class="sm:hidden">kcal</span></span>
                                     <div class="hidden sm:flex items-center justify-end gap-1 w-16">
                                         <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
                                             class="p-1 text-ink-tertiary hover:text-ink-primary transition-colors">
