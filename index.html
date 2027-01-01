@@ -40,8 +40,8 @@
                         macro: {
                             total: '#0F766E',
                             protein: '#1D4ED8',
-                            carbs: '#52525B',
-                            fat: '#78716C',
+                            carbs: '#7C3AED',
+                            fat: '#EA580C',
                         }
                     }
                 }
@@ -76,6 +76,11 @@
         .ring-progress {
             transition: stroke-dashoffset 280ms ease-out;
         }
+        /* Flat retro sunset wordmark (no gradient, no drop shadow) */
+        .cal-retro-logo {
+            color: #D9532F;
+            letter-spacing: -0.04em;
+        }
         /* Smooth horizontal touch scrolling for meal tables on iOS */
         .table-scroll {
             -webkit-overflow-scrolling: touch;
@@ -96,8 +101,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
             <!-- Brand -->
             <div class="flex items-center gap-3 min-w-0">
-                <span class="w-7 h-7 rounded bg-accent-charcoal text-white flex items-center justify-center text-[13px] font-semibold tracking-tight shrink-0">C</span>
-                <span class="text-[16px] font-semibold tracking-tight text-ink-primary">Cal</span>
+                <span class="cal-retro-logo text-[22px] font-black italic leading-none select-none shrink-0">Cal</span>
                 <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.06em] text-ink-tertiary border-l border-borderline pl-3">Nutrition Log</span>
             </div>
 
@@ -235,12 +239,12 @@
                         <!-- Carbs -->
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between text-[12px]">
-                                <span class="font-medium text-ink-primary flex items-center gap-2">
+                                <span class="font-medium text-macro-carbs flex items-center gap-2">
                                     <span class="w-2 h-2 bg-macro-carbs inline-block"></span>
                                     Carbs
                                 </span>
                                 <span class="text-ink-secondary tnum">
-                                    <strong id="carbsConsumed" class="font-semibold text-ink-primary">0</strong> / <span id="carbsGoal">200</span> g
+                                    <strong id="carbsConsumed" class="font-semibold text-macro-carbs">0</strong> / <span id="carbsGoal">200</span> g
                                     <span class="text-ink-tertiary ml-1.5" id="carbsRemaining">(200 g left)</span>
                                 </span>
                             </div>
@@ -252,12 +256,12 @@
                         <!-- Fat -->
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between text-[12px]">
-                                <span class="font-medium text-ink-primary flex items-center gap-2">
+                                <span class="font-medium text-macro-fat flex items-center gap-2">
                                     <span class="w-2 h-2 bg-macro-fat inline-block"></span>
                                     Fat
                                 </span>
                                 <span class="text-ink-secondary tnum">
-                                    <strong id="fatConsumed" class="font-semibold text-ink-primary">0</strong> / <span id="fatGoal">60</span> g
+                                    <strong id="fatConsumed" class="font-semibold text-macro-fat">0</strong> / <span id="fatGoal">60</span> g
                                     <span class="text-ink-tertiary ml-1.5" id="fatRemaining">(60 g left)</span>
                                 </span>
                             </div>
@@ -379,7 +383,7 @@
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
-                        <label for="mealCategoryInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Section</label>
+                        <label for="mealCategoryInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Category</label>
                         <select id="mealCategoryInput"
                             class="w-full h-9 px-2.5 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
                             <option value="breakfast">Breakfast</option>
@@ -389,7 +393,6 @@
                         </select>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
                         <label for="mealCaloriesInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-total mb-1">Calories</label>
@@ -402,12 +405,12 @@
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
-                        <label for="mealCarbsInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Carbs (g)</label>
+                        <label for="mealCarbsInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-carbs mb-1">Carbs (g)</label>
                         <input id="mealCarbsInput" type="number" min="0" step="0.1" value="0"
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
-                        <label for="mealFatInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Fat (g)</label>
+                        <label for="mealFatInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-fat mb-1">Fat (g)</label>
                         <input id="mealFatInput" type="number" min="0" step="0.1" value="0"
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
@@ -443,7 +446,7 @@
             <form id="settingsForm" class="p-5 space-y-4">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label for="goalCaloriesInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-total mb-1">Daily Calories (kcal)</label>
+                        <label for="goalCaloriesInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-total mb-1">Calories (kcal)</label>
                         <input id="goalCaloriesInput" type="number" min="1" step="1" required
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
@@ -453,12 +456,12 @@
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
-                        <label for="goalCarbsInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Carbs (g)</label>
+                        <label for="goalCarbsInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-carbs mb-1">Carbs (g)</label>
                         <input id="goalCarbsInput" type="number" min="0" step="1" required
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
                     <div>
-                        <label for="goalFatInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Fat (g)</label>
+                        <label for="goalFatInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-macro-fat mb-1">Fat (g)</label>
                         <input id="goalFatInput" type="number" min="0" step="1" required
                             class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                     </div>
@@ -619,12 +622,12 @@
                                 class="w-full h-8 px-2.5 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                         </div>
                         <div>
-                            <label for="scanCarbsInput" class="block text-[11px] font-medium text-ink-secondary mb-1">Carbs (g)</label>
+                            <label for="scanCarbsInput" class="block text-[11px] font-medium text-macro-carbs mb-1">Carbs (g)</label>
                             <input id="scanCarbsInput" type="number" min="0" step="0.1"
                                 class="w-full h-8 px-2.5 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                         </div>
                         <div>
-                            <label for="scanFatInput" class="block text-[11px] font-medium text-ink-secondary mb-1">Fat (g)</label>
+                            <label for="scanFatInput" class="block text-[11px] font-medium text-macro-fat mb-1">Fat (g)</label>
                             <input id="scanFatInput" type="number" min="0" step="0.1"
                                 class="w-full h-8 px-2.5 rounded border border-borderline bg-surface text-[13px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
                         </div>
@@ -728,7 +731,8 @@
                 goals: { ...DEFAULT_GOALS },
                 logs: {},
                 scanImageBase64: null,
-                scanImageMimeType: null
+                scanImageMimeType: null,
+                scanDetectedItems: []
             };
 
             // --- Persistence (Safe try/catch) ---
@@ -945,8 +949,8 @@
                             <tr class="hover:bg-subtle/40 transition-colors">
                                 <td class="px-4 py-2.5 text-[13px] font-medium text-ink-primary">${escapeHtml(entry.name)}</td>
                                 <td class="px-3 py-2.5 text-[13px] font-medium text-macro-protein text-right tnum">${round1(entry.protein)} g</td>
-                                <td class="px-3 py-2.5 text-[13px] text-ink-secondary text-right tnum">${round1(entry.carbs)} g</td>
-                                <td class="px-3 py-2.5 text-[13px] text-ink-secondary text-right tnum">${round1(entry.fat)} g</td>
+                                <td class="px-3 py-2.5 text-[13px] font-medium text-macro-carbs text-right tnum">${round1(entry.carbs)} g</td>
+                                <td class="px-3 py-2.5 text-[13px] font-medium text-macro-fat text-right tnum">${round1(entry.fat)} g</td>
                                 <td class="px-3 py-2.5 text-[13px] font-semibold text-macro-total text-right tnum">${Math.round(entry.calories)}</td>
                                 <td class="px-4 py-2.5 text-right whitespace-nowrap">
                                     <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
@@ -979,9 +983,9 @@
                                         <span class="text-borderline mx-1.5">|</span>
                                         <span class="text-macro-protein font-medium">P ${round1(sub.protein)} g</span>
                                         <span class="text-borderline mx-1">·</span>
-                                        C ${round1(sub.carbs)} g
+                                        <span class="text-macro-carbs font-medium">C ${round1(sub.carbs)} g</span>
                                         <span class="text-borderline mx-1">·</span>
-                                        F ${round1(sub.fat)} g
+                                        <span class="text-macro-fat font-medium">F ${round1(sub.fat)} g</span>
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
@@ -1005,8 +1009,8 @@
                                         <tr class="border-b border-borderline bg-canvas text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">
                                             <th class="px-4 py-2 text-left">Item</th>
                                             <th class="px-3 py-2 text-right w-24 text-macro-protein">Protein</th>
-                                            <th class="px-3 py-2 text-right w-24">Carbs</th>
-                                            <th class="px-3 py-2 text-right w-20">Fat</th>
+                                            <th class="px-3 py-2 text-right w-24 text-macro-carbs">Carbs</th>
+                                            <th class="px-3 py-2 text-right w-20 text-macro-fat">Fat</th>
                                             <th class="px-3 py-2 text-right w-24 text-macro-total">kcal</th>
                                             <th class="px-4 py-2 text-right w-20">Actions</th>
                                         </tr>
@@ -1120,7 +1124,7 @@
                     <button type="button" data-preset-idx="${idx}"
                         class="text-left px-2.5 py-2 rounded border border-borderline bg-canvas hover:bg-subtle transition-colors">
                         <p class="text-[12px] font-medium text-ink-primary truncate">${escapeHtml(p.name)}</p>
-                        <p class="text-[11px] text-ink-secondary tnum">${p.calories} kcal · <span class="text-macro-protein">P ${p.protein}g</span> · C ${p.carbs}g · F ${p.fat}g</p>
+                        <p class="text-[11px] text-ink-secondary tnum"><span class="text-macro-total font-medium">${p.calories} kcal</span> · <span class="text-macro-protein font-medium">P ${p.protein}g</span> · <span class="text-macro-carbs font-medium">C ${p.carbs}g</span> · <span class="text-macro-fat font-medium">F ${p.fat}g</span></p>
                     </button>
                 `).join('');
             }
@@ -1181,6 +1185,7 @@
             function resetScanModal(category) {
                 state.scanImageBase64 = null;
                 state.scanImageMimeType = null;
+                state.scanDetectedItems = [];
                 document.getElementById('scanCategorySelect').value = category || 'lunch';
                 updateSaveScannedButtonLabel();
                 document.getElementById('mealPhotoInput').value = '';
@@ -1388,11 +1393,12 @@
 
                     const itemsWrap = document.getElementById('scanItemsWrap');
                     const itemsList = document.getElementById('scanItemsList');
-                    if (Array.isArray(parsed.items) && parsed.items.length > 0) {
-                        itemsList.innerHTML = parsed.items.map(it => `
+                    state.scanDetectedItems = Array.isArray(parsed.items) ? parsed.items : [];
+                    if (state.scanDetectedItems.length > 0) {
+                        itemsList.innerHTML = state.scanDetectedItems.map(it => `
                             <li class="flex items-baseline justify-between gap-2 border-b border-borderline/60 pb-1 last:border-b-0">
                                 <span>${escapeHtml(it.name)} <span class="text-ink-tertiary">(${escapeHtml(it.portion || '')})</span></span>
-                                <span class="tnum text-ink-secondary shrink-0">${Math.round(it.calories || 0)} kcal · <span class="text-macro-protein">P ${round1(it.protein)}g</span></span>
+                                <span class="tnum text-ink-secondary shrink-0"><span class="text-macro-total font-medium">${Math.round(it.calories || 0)} kcal</span> · <span class="text-macro-protein">P ${round1(it.protein)}g</span> · <span class="text-macro-carbs">C ${round1(it.carbs)}g</span> · <span class="text-macro-fat">F ${round1(it.fat)}g</span></span>
                             </li>
                         `).join('');
                         itemsWrap.classList.remove('hidden');
@@ -1682,21 +1688,45 @@
                 document.getElementById('analyzeMealBtn').addEventListener('click', analyseMealPhoto);
 
                 document.getElementById('saveScannedMealBtn').addEventListener('click', () => {
-                    const entry = {
-                        id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-                        name: document.getElementById('scanMealNameInput').value.trim() || 'Scanned Meal',
-                        category: document.getElementById('scanCategorySelect').value,
-                        calories: Math.max(0, Number(document.getElementById('scanCaloriesInput').value) || 0),
-                        protein: Math.max(0, Number(document.getElementById('scanProteinInput').value) || 0),
-                        carbs: Math.max(0, Number(document.getElementById('scanCarbsInput').value) || 0),
-                        fat: Math.max(0, Number(document.getElementById('scanFatInput').value) || 0)
-                    };
+                    const category = document.getElementById('scanCategorySelect').value;
                     if (!state.logs[state.currentDate]) state.logs[state.currentDate] = [];
-                    state.logs[state.currentDate].push(entry);
-                    saveLogs();
-                    renderAll();
-                    closeScanModal();
-                    showToast('Scanned meal added to log');
+
+                    const items = Array.isArray(state.scanDetectedItems) ? state.scanDetectedItems : [];
+                    if (items.length > 0) {
+                        const baseTs = Date.now();
+                        items.forEach((it, idx) => {
+                            const label = it.name ? String(it.name).trim() : 'Scanned Item';
+                            const portionSuffix = it.portion ? ` (${String(it.portion).trim()})` : '';
+                            state.logs[state.currentDate].push({
+                                id: `m_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                                name: `${label}${portionSuffix}`,
+                                category,
+                                calories: Math.max(0, Math.round(Number(it.calories) || 0)),
+                                protein: Math.max(0, round1(it.protein)),
+                                carbs: Math.max(0, round1(it.carbs)),
+                                fat: Math.max(0, round1(it.fat))
+                            });
+                        });
+                        saveLogs();
+                        renderAll();
+                        closeScanModal();
+                        showToast(`Added ${items.length} separate item${items.length === 1 ? '' : 's'} to log`);
+                    } else {
+                        const entry = {
+                            id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                            name: document.getElementById('scanMealNameInput').value.trim() || 'Scanned Meal',
+                            category,
+                            calories: Math.max(0, Number(document.getElementById('scanCaloriesInput').value) || 0),
+                            protein: Math.max(0, Number(document.getElementById('scanProteinInput').value) || 0),
+                            carbs: Math.max(0, Number(document.getElementById('scanCarbsInput').value) || 0),
+                            fat: Math.max(0, Number(document.getElementById('scanFatInput').value) || 0)
+                        };
+                        state.logs[state.currentDate].push(entry);
+                        saveLogs();
+                        renderAll();
+                        closeScanModal();
+                        showToast('Scanned meal added to log');
+                    }
                 });
             }
 
