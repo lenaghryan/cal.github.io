@@ -2,7 +2,11 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cal">
+    <meta name="theme-color" content="#F8F9FA">
     <title>Cal — Calorie &amp; Macro Tracker</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -50,6 +54,18 @@
             background-color: #F8F9FA;
             color: #111315;
             -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* Prevent iOS Safari from auto-zooming on input focus */
+        @media (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+        }
+        /* Respect Dynamic Island / status bar when launched from Home Screen */
+        header {
+            padding-top: env(safe-area-inset-top);
         }
         .tnum {
             font-variant-numeric: tabular-nums;
@@ -60,7 +76,10 @@
         .ring-progress {
             transition: stroke-dashoffset 280ms ease-out;
         }
-        /* Subtle scrollbars for narrow tables */
+        /* Smooth horizontal touch scrolling for meal tables on iOS */
+        .table-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
         .table-scroll::-webkit-scrollbar {
             height: 6px;
         }
