@@ -92,6 +92,19 @@
             background: #CED4DA;
             border-radius: 3px;
         }
+        /* Vertically centre date text inside native date inputs on iOS Safari */
+        input[type="date"] {
+            line-height: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        input[type="date"]::-webkit-date-and-time-value {
+            text-align: left;
+            margin: 0;
+            line-height: 1;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -146,30 +159,34 @@
         <section id="dailyView" class="space-y-5">
 
             <!-- Date Navigation Bar -->
-            <div class="bg-surface border border-borderline rounded px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-1.5">
-                    <button id="prevDayBtn" type="button" aria-label="Previous day"
-                        class="w-8 h-8 rounded border border-borderline bg-surface hover:bg-subtle flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="15 18 9 12 15 6"></polyline>
-                        </svg>
-                    </button>
-                    <button id="todayBtn" type="button"
-                        class="h-8 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-primary transition-colors">
-                        Today
-                    </button>
-                    <button id="nextDayBtn" type="button" aria-label="Next day"
-                        class="w-8 h-8 rounded border border-borderline bg-surface hover:bg-subtle flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </button>
+            <div class="bg-surface border border-borderline rounded px-3.5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="flex items-center justify-between sm:justify-start gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <button id="prevDayBtn" type="button" aria-label="Previous day"
+                            class="w-8 h-8 rounded border border-borderline bg-surface hover:bg-subtle flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button id="todayBtn" type="button"
+                            class="h-8 px-3 rounded border border-borderline bg-surface hover:bg-subtle text-[12px] font-medium text-ink-primary transition-colors">
+                            Today
+                        </button>
+                        <button id="nextDayBtn" type="button" aria-label="Next day"
+                            class="w-8 h-8 rounded border border-borderline bg-surface hover:bg-subtle flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    <input id="datePickerInput" type="date" aria-label="Select date"
+                        class="sm:hidden h-8 px-2 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum leading-none inline-flex items-center focus:outline-none focus:border-ink-primary">
                 </div>
 
-                <div class="flex items-center gap-3">
-                    <span id="currentDateLabel" class="text-[14px] font-semibold text-ink-primary tnum">Today</span>
-                    <input id="datePickerInput" type="date" aria-label="Select date"
-                        class="h-8 px-2.5 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum focus:outline-none focus:border-ink-primary">
+                <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-borderline">
+                    <span id="currentDateLabel" class="text-[13px] sm:text-[14px] font-semibold text-ink-primary tnum">Today</span>
+                    <input id="datePickerInputDesktop" type="date" aria-label="Select date"
+                        class="hidden sm:inline-flex h-8 px-2.5 rounded border border-borderline bg-canvas text-[12px] text-ink-primary tnum leading-none items-center focus:outline-none focus:border-ink-primary">
                 </div>
             </div>
 
@@ -416,12 +433,6 @@
                     </div>
                 </div>
 
-                <!-- Quick-Add Presets -->
-                <div class="pt-2 border-t border-borderline">
-                    <p class="text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary mb-2">Quick-add presets</p>
-                    <div id="quickAddGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto pr-1"></div>
-                </div>
-
                 <div class="pt-2 flex items-center justify-end gap-2 border-t border-borderline">
                     <button type="button" id="cancelMealBtn" class="h-9 px-4 rounded border border-borderline bg-surface hover:bg-subtle text-[13px] font-medium text-ink-primary transition-colors">Cancel</button>
                     <button type="submit" class="h-9 px-4 rounded bg-accent-charcoal hover:bg-zinc-800 text-[13px] font-medium text-white transition-colors">Save Entry</button>
@@ -485,9 +496,6 @@
                             Show
                         </button>
                     </div>
-                    <p class="text-[11px] text-ink-tertiary leading-snug">
-                        Stored strictly in this device/browser's localStorage (cal_gemini_api_key) and never hardcoded in your GitHub repo.
-                    </p>
                 </div>
 
                 <!-- Data Backup: JSON Export / Import -->
@@ -566,7 +574,7 @@
                 <!-- Optional Context Note -->
                 <div>
                     <label for="scanContextInput" class="block text-[11px] font-medium uppercase tracking-[0.05em] text-ink-secondary mb-1">Optional context note</label>
-                    <input id="scanContextInput" type="text" placeholder="e.g. 200 g cooked weight, olive oil dressing"
+                    <input id="scanContextInput" type="text"
                         class="w-full h-9 px-3 rounded border border-borderline bg-surface text-[13px] text-ink-primary focus:outline-none focus:border-ink-primary">
                 </div>
 
@@ -671,14 +679,6 @@
                 { id: 'lunch', label: 'Lunch' },
                 { id: 'dinner', label: 'Dinner' },
                 { id: 'snacks', label: 'Snacks' }
-            ];
-            const QUICK_PRESETS = [
-                { name: 'Protein shake (whey + water)', category: 'snacks', calories: 130, protein: 25, carbs: 3, fat: 1.5 },
-                { name: 'Greek yoghurt & berries (200 g)', category: 'breakfast', calories: 185, protein: 20, carbs: 14, fat: 4 },
-                { name: 'Scrambled eggs on toast (3 eggs)', category: 'breakfast', calories: 410, protein: 26, carbs: 28, fat: 21 },
-                { name: 'Chicken breast & rice bowl', category: 'lunch', calories: 560, protein: 52, carbs: 62, fat: 10 },
-                { name: 'Salmon, potatoes & greens', category: 'dinner', calories: 610, protein: 42, carbs: 48, fat: 26 },
-                { name: 'Banana & peanut butter (1 tbsp)', category: 'snacks', calories: 200, protein: 5, carbs: 30, fat: 8 }
             ];
             const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // r = 52
             const MINI_RING_RADIUS = 13;
@@ -877,6 +877,8 @@
             function renderDateBar() {
                 document.getElementById('currentDateLabel').textContent = formatDisplayDate(state.currentDate);
                 document.getElementById('datePickerInput').value = state.currentDate;
+                const desktopPicker = document.getElementById('datePickerInputDesktop');
+                if (desktopPicker) desktopPicker.value = state.currentDate;
             }
 
             function renderDashboard() {
@@ -940,37 +942,59 @@
                     }, { calories: 0, protein: 0, carbs: 0, fat: 0 });
 
                     const rowsHtml = catEntries.length === 0
-                        ? `<tr>
-                                <td colspan="6" class="px-4 py-5 text-center text-[12px] text-ink-tertiary">
-                                    No items logged for ${cat.label.toLowerCase()}.
-                                </td>
-                           </tr>`
+                        ? `<div class="px-4 py-5 text-center text-[12px] text-ink-tertiary">
+                                No items logged for ${cat.label.toLowerCase()}.
+                           </div>`
                         : catEntries.map(entry => `
-                            <tr class="hover:bg-subtle/40 transition-colors">
-                                <td class="px-4 py-2.5 text-[13px] font-medium text-ink-primary">${escapeHtml(entry.name)}</td>
-                                <td class="px-3 py-2.5 text-[13px] font-medium text-macro-protein text-right tnum">${round1(entry.protein)} g</td>
-                                <td class="px-3 py-2.5 text-[13px] font-medium text-macro-carbs text-right tnum">${round1(entry.carbs)} g</td>
-                                <td class="px-3 py-2.5 text-[13px] font-medium text-macro-fat text-right tnum">${round1(entry.fat)} g</td>
-                                <td class="px-3 py-2.5 text-[13px] font-semibold text-macro-total text-right tnum">${Math.round(entry.calories)}</td>
-                                <td class="px-4 py-2.5 text-right whitespace-nowrap">
-                                    <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
-                                        class="p-1 text-ink-tertiary hover:text-ink-primary transition-colors">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                                        </svg>
-                                    </button>
-                                    <button type="button" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Delete entry"
-                                        class="p-1 text-ink-tertiary hover:text-status-over transition-colors ml-1">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="3 6 5 6 21 6"></polyline>
-                                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                                            <path d="M10 11v6"></path>
-                                            <path d="M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
+                            <div class="px-4 py-3 hover:bg-subtle/40 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <div class="flex items-start justify-between gap-3 sm:min-w-0 sm:flex-1">
+                                    <span class="text-[13px] font-medium text-ink-primary leading-snug">${escapeHtml(entry.name)}</span>
+                                    <div class="flex items-center gap-1 shrink-0 sm:hidden">
+                                        <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
+                                            class="p-1.5 rounded border border-borderline bg-surface text-ink-secondary hover:text-ink-primary transition-colors">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Delete entry"
+                                            class="p-1.5 rounded border border-borderline bg-surface text-status-over hover:bg-red-50 transition-colors">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                                <path d="M10 11v6"></path>
+                                                <path d="M14 11v6"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between sm:justify-end gap-4 text-[12px] sm:text-[13px] tnum shrink-0">
+                                    <div class="flex items-center gap-3 sm:gap-4">
+                                        <span class="font-medium text-macro-protein sm:w-16 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">P </span>${round1(entry.protein)} g</span>
+                                        <span class="font-medium text-macro-carbs sm:w-16 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">C </span>${round1(entry.carbs)} g</span>
+                                        <span class="font-medium text-macro-fat sm:w-14 sm:text-right"><span class="sm:hidden text-[11px] opacity-80">F </span>${round1(entry.fat)} g</span>
+                                    </div>
+                                    <span class="font-semibold text-macro-total sm:w-20 sm:text-right">${Math.round(entry.calories)} <span class="sm:hidden font-normal text-[11px]">kcal</span></span>
+                                    <div class="hidden sm:flex items-center justify-end gap-1 w-16">
+                                        <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" aria-label="Edit entry"
+                                            class="p-1 text-ink-tertiary hover:text-ink-primary transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button type="button" data-action="delete" data-id="${escapeHtml(entry.id)}" aria-label="Delete entry"
+                                            class="p-1 text-ink-tertiary hover:text-status-over transition-colors">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                                <path d="M10 11v6"></path>
+                                                <path d="M14 11v6"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
                         `).join('');
 
                     return `
@@ -1003,22 +1027,20 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="overflow-x-auto table-scroll">
-                                <table class="w-full min-w-[520px] border-collapse">
-                                    <thead>
-                                        <tr class="border-b border-borderline bg-canvas text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">
-                                            <th class="px-4 py-2 text-left">Item</th>
-                                            <th class="px-3 py-2 text-right w-24 text-macro-protein">Protein</th>
-                                            <th class="px-3 py-2 text-right w-24 text-macro-carbs">Carbs</th>
-                                            <th class="px-3 py-2 text-right w-20 text-macro-fat">Fat</th>
-                                            <th class="px-3 py-2 text-right w-24 text-macro-total">kcal</th>
-                                            <th class="px-4 py-2 text-right w-20">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-borderline">
-                                        ${rowsHtml}
-                                    </tbody>
-                                </table>
+                            <div class="hidden sm:flex items-center justify-between px-4 py-2 border-b border-borderline bg-canvas text-[11px] font-medium uppercase tracking-[0.05em] text-ink-tertiary">
+                                <span class="flex-1">Item</span>
+                                <div class="flex items-center gap-4 shrink-0">
+                                    <div class="flex items-center gap-4">
+                                        <span class="w-16 text-right text-macro-protein">Protein</span>
+                                        <span class="w-16 text-right text-macro-carbs">Carbs</span>
+                                        <span class="w-14 text-right text-macro-fat">Fat</span>
+                                    </div>
+                                    <span class="w-20 text-right text-macro-total">kcal</span>
+                                    <span class="w-16 text-right">Actions</span>
+                                </div>
+                            </div>
+                            <div class="divide-y divide-borderline">
+                                ${rowsHtml}
                             </div>
                         </section>
                     `;
@@ -1118,17 +1140,6 @@
             }
 
             // --- Meal Modal ---
-            function renderQuickPresets() {
-                const grid = document.getElementById('quickAddGrid');
-                grid.innerHTML = QUICK_PRESETS.map((p, idx) => `
-                    <button type="button" data-preset-idx="${idx}"
-                        class="text-left px-2.5 py-2 rounded border border-borderline bg-canvas hover:bg-subtle transition-colors">
-                        <p class="text-[12px] font-medium text-ink-primary truncate">${escapeHtml(p.name)}</p>
-                        <p class="text-[11px] text-ink-secondary tnum"><span class="text-macro-total font-medium">${p.calories} kcal</span> · <span class="text-macro-protein font-medium">P ${p.protein}g</span> · <span class="text-macro-carbs font-medium">C ${p.carbs}g</span> · <span class="text-macro-fat font-medium">F ${p.fat}g</span></p>
-                    </button>
-                `).join('');
-            }
-
             function openMealModal(category, entryToEdit) {
                 const modal = document.getElementById('mealModal');
                 const title = document.getElementById('mealModalTitle');
@@ -1450,6 +1461,15 @@
                         renderAll();
                     }
                 });
+                const desktopDatePicker = document.getElementById('datePickerInputDesktop');
+                if (desktopDatePicker) {
+                    desktopDatePicker.addEventListener('change', (e) => {
+                        if (e.target.value) {
+                            state.currentDate = e.target.value;
+                            renderAll();
+                        }
+                    });
+                }
 
                 // Monthly navigation
                 document.getElementById('prevMonthBtn').addEventListener('click', () => {
@@ -1506,18 +1526,6 @@
                 document.getElementById('closeMealModalBtn').addEventListener('click', closeMealModal);
                 document.getElementById('cancelMealBtn').addEventListener('click', closeMealModal);
                 mealModal.addEventListener('click', (e) => { if (e.target === mealModal) closeMealModal(); });
-
-                document.getElementById('quickAddGrid').addEventListener('click', (e) => {
-                    const btn = e.target.closest('button[data-preset-idx]');
-                    if (!btn) return;
-                    const preset = QUICK_PRESETS[Number(btn.getAttribute('data-preset-idx'))];
-                    if (!preset) return;
-                    document.getElementById('mealNameInput').value = preset.name;
-                    document.getElementById('mealCaloriesInput').value = preset.calories;
-                    document.getElementById('mealProteinInput').value = preset.protein;
-                    document.getElementById('mealCarbsInput').value = preset.carbs;
-                    document.getElementById('mealFatInput').value = preset.fat;
-                });
 
                 document.getElementById('mealForm').addEventListener('submit', (e) => {
                     e.preventDefault();
@@ -1733,7 +1741,6 @@
             // --- Safe Initialisation ---
             document.addEventListener('DOMContentLoaded', () => {
                 loadData();
-                renderQuickPresets();
                 bindEvents();
                 renderAll();
             });
